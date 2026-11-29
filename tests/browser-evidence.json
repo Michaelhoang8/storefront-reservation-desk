@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-11-29T02:57:45.226991+00:00",
+  "browser": "msedge",
+  "checks_passed": 13,
+  "checks": [
+    "Eight source-backed book titles render",
+    "Search matches the source author",
+    "Category filter selects two configured titles",
+    "Escape closes native dialog and restores browsing",
+    "Two held copies produce an authoritative CAD36 subtotal",
+    "A stale second customer receives a stock conflict and refreshed unavailability",
+    "Lost checkout response leaves a recoverable pending confirmation",
+    "Pending reviewed request survives a page reload",
+    "Retry sends the identical key and reviewed payload and recovers the original order",
+    "Response-loss recovery created one order and deducted stock only once",
+    "Confirmed order clears the held bag",
+    "390px mobile layout supports product detail and reservation without horizontal page overflow",
+    "Removal releases a reservation and updates the mobile bag"
+  ],
+  "page_errors": [],
+  "expected_network_failure": "One checkout response deliberately dropped after the server committed; retry recovered the same order.",
+  "recording_disclosure": "Actual automated browser walkthrough of a local demo. Book metadata is real; prices, inventory and transactions are test fixtures. No payment was collected.",
+  "screenshots": [
+    {
+      "file": "catalog.png",
+      "sha256": "12e26d297d3b61b9da596d3a6f6e90d35584d635deb0c1fad83e24dee95dad76"
+    },
+    {
+      "file": "book-details.png",
+      "sha256": "0e73c6c8ea0d39c7f1ad6e08552108b5a4d4aaee5a4cdafc2538868d743ebe8b"
+    },
+    {
+      "file": "reserved-bag.png",
+      "sha256": "6ee5131c86c117d05d5b0de47fe632e0e89ef1d530084b69182c50f6bd26e26d"
+    },
+    {
+      "file": "two-title-bag.png",
+      "sha256": "e042f2b24c4854f5b51015021bd13c6651cce0264a562c4e05757b4d1768d0a3"
+    },
+    {
+      "file": "confirmation-recovery.png",
+      "sha256": "0b008dc8f91f3159e891b67d17cdfdf8490fbbc7de8ea3eb0d85f86ecd85152f"
+    },
+    {
+      "file": "order-confirmation.png",
+      "sha256": "d7d620e08353ddbba74a46d9676ed4f32de39a6b01bcb5a9c4fa07b64d36e3d6"
+    },
+    {
+      "file": "mobile-catalog.png",
+      "sha256": "5dc07e6a67f808e7f1ea5be2bb3651764e766d86110cd168e912be2901443164"
+    }
+  ]
+}

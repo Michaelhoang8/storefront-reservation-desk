@@ -1,0 +1,10 @@
+{
+  "little-women": {
+    "field": "first_publish_year",
+    "observed_open_library_value": 1848,
+    "reviewed_value": 1868,
+    "reviewed_source_url": "https://anthology.lib.virginia.edu/work/Alcott/alcott-little-women",
+    "reviewed_date_utc": "2026-11-29",
+    "reason": "The university's edition records the first publication as Boston, Roberts Brothers, 1868. Preserve the Open Library response in source-manifest.json and use the reviewed first-volume year in the display catalog."
+  }
+}

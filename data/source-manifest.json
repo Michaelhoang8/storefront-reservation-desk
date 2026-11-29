@@ -1,0 +1,119 @@
+{
+  "retrieved_at_utc": "2026-11-29T02:45:48.606722+00:00",
+  "provider": "Open Library / Internet Archive",
+  "method": "Eight public Search API requests, at least 1.1 seconds apart",
+  "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+  "sources": [
+    {
+      "product_id": "pride-prejudice",
+      "request_url": "https://openlibrary.org/search.json?title=Pride+and+Prejudice&author=Jane+Austen&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "ecb40fa9b5b105de251d661fa2a0459885bd9c406d3fbac63c9a8d69e1bce734",
+      "observed_metadata": {
+        "author_name": [
+          "Jane Austen"
+        ],
+        "first_publish_year": 1813,
+        "key": "/works/OL66554W",
+        "title": "Pride and Prejudice"
+      }
+    },
+    {
+      "product_id": "frankenstein",
+      "request_url": "https://openlibrary.org/search.json?title=Frankenstein&author=Mary+Shelley&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "43a5c550974fedbb7f032c0f6eeed69f97554b7645ac54314103614aa324b5a4",
+      "observed_metadata": {
+        "author_name": [
+          "Mary Shelley"
+        ],
+        "first_publish_year": 1818,
+        "key": "/works/OL450063W",
+        "title": "Frankenstein; or, The Modern Prometheus"
+      }
+    },
+    {
+      "product_id": "moby-dick",
+      "request_url": "https://openlibrary.org/search.json?title=Moby+Dick&author=Herman+Melville&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "b754f90069a06ee07018946c434d3c105840ede0328281ee5cf6a973df8f1300",
+      "observed_metadata": {
+        "author_name": [
+          "Herman Melville"
+        ],
+        "first_publish_year": 1851,
+        "key": "/works/OL102749W",
+        "title": "Moby Dick"
+      }
+    },
+    {
+      "product_id": "alice-wonderland",
+      "request_url": "https://openlibrary.org/search.json?title=Alice%27s+Adventures+in+Wonderland&author=Lewis+Carroll&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "5dffdc185ae592a827ebc1ed4e7c0bbaa4e3731e3e9de244ced5e0b17792aded",
+      "observed_metadata": {
+        "author_name": [
+          "Lewis Carroll"
+        ],
+        "first_publish_year": 1865,
+        "key": "/works/OL138052W",
+        "title": "Alice's Adventures in Wonderland"
+      }
+    },
+    {
+      "product_id": "dorian-gray",
+      "request_url": "https://openlibrary.org/search.json?title=The+Picture+of+Dorian+Gray&author=Oscar+Wilde&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "11ce884f5e122846edded812938aaeb10a969c442902f541eb8599f81e175cad",
+      "observed_metadata": {
+        "author_name": [
+          "Oscar Wilde"
+        ],
+        "first_publish_year": 1890,
+        "key": "/works/OL8193416W",
+        "title": "The Picture of Dorian Gray"
+      }
+    },
+    {
+      "product_id": "little-women",
+      "request_url": "https://openlibrary.org/search.json?title=Little+Women&author=Louisa+May+Alcott&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "f8914d7a28f109e4f6e640f08fae4b56782464e7b2aa333b8caa44746d021053",
+      "observed_metadata": {
+        "author_name": [
+          "Louisa May Alcott"
+        ],
+        "first_publish_year": 1848,
+        "key": "/works/OL29983W",
+        "title": "Little Women"
+      }
+    },
+    {
+      "product_id": "great-expectations",
+      "request_url": "https://openlibrary.org/search.json?title=Great+Expectations&author=Charles+Dickens&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "7ae353d47b839b61432407700c57b205e567deb396896329240126da871a2a4c",
+      "observed_metadata": {
+        "author_name": [
+          "Charles Dickens"
+        ],
+        "first_publish_year": 1861,
+        "key": "/works/OL8721462W",
+        "title": "Great Expectations"
+      }
+    },
+    {
+      "product_id": "sherlock-holmes",
+      "request_url": "https://openlibrary.org/search.json?title=The+Adventures+of+Sherlock+Holmes&author=Arthur+Conan+Doyle&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year&limit=1",
+      "response_sha256": "e312ce9c9ed8787b52573806d78a7ef404fc1f952d7dd2a9f814eae3e4595a9a",
+      "observed_metadata": {
+        "author_name": [
+          "Arthur Conan Doyle"
+        ],
+        "first_publish_year": 1892,
+        "key": "/works/OL262421W",
+        "title": "The Adventures of Sherlock Holmes [12 stories]"
+      }
+    }
+  ],
+  "not_observed": [
+    "retail prices",
+    "retail stock",
+    "sales",
+    "book-cover artwork"
+  ],
+  "disclosure": "No retailer data, payment activity or employer data is used."
+}
