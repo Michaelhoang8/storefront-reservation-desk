@@ -10,7 +10,7 @@ No ready-made retailer CSV was used. No private retail API, storefront scraping,
 
 ## Reviewed source correction
 
-Open Library returned 1848 as the first-publication year for *Little Women*. The [University of Virginia's Literature in Context edition](https://anthology.lib.virginia.edu/work/Alcott/alcott-little-women) records its initial publication in 1868. The display catalog uses 1868 and links to that reviewed source; the original 1848 value and original Open Library response remain preserved. `data/metadata-corrections.json` explains the change. Refresh fails if the source returns an unexpected third value, requiring another review.
+Open Library returned 1848 as the first-publication year for *Little Women*. The [University of Virginia's Literature in Context edition](https://anthology.lib.virginia.edu/work/Alcott/alcott-little-women) records its initial publication in 1868. The display catalog uses 1868 and links to that reviewed source. The manifest preserves the selected original metadata, including 1848, and a hash of the response; complete response bodies are not stored. `data/metadata-corrections.json` explains the change. Refresh fails if the source returns an unexpected third value, requiring another review.
 
 ## Explicit demonstration values
 
