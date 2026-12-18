@@ -1,6 +1,6 @@
 # Storefront Reservation Desk
 
-A React/TypeScript storefront and Node/SQLite API for reserving limited book inventory. Built around the full-stack responsibilities in a real Canadian-eligible [Junior Software Engineer posting at CSC Generation / One Kings Lane](https://jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185).
+A React/TypeScript storefront and Node/SQLite API for reserving limited book inventory.
 
 ![Book storefront](docs/screenshots/catalog.png)
 
@@ -8,22 +8,8 @@ A React/TypeScript storefront and Node/SQLite API for reserving limited book inv
 
 - [Recorded demonstration](docs/recordings/walkthrough.mp4): reserve books, handle a stock conflict, recover a lost checkout response and confirm the original order.
 - [Screenshots](docs/SCREENSHOTS.md): catalog, product detail, held bag, retry state, order confirmation and mobile layout.
-- [Interview walkthrough](docs/INTERVIEW.md): conversational explanation and a real bug found while testing.
 - [Architecture and API](docs/ARCHITECTURE.md): inventory invariants, transaction boundaries and checkout contract.
 - [Data provenance](docs/DATA-SOURCES.md): real public book metadata versus demo commerce values.
-
-## Why this project matches the posting
-
-| Responsibility | Demonstrated feature |
-|---|---|
-| React and TypeScript interfaces | Typed catalog, filters, product dialog, held bag and order confirmation |
-| Node services and REST APIs | Reservation, release, cart and checkout endpoints |
-| Data models and persistence | SQLite products, holds, orders, idempotency keys and inventory events |
-| Reliable e-commerce behaviour | Atomic last-copy reservations, expiry, reviewed-cart validation and retry recovery |
-| Testing and debugging | Unit, concurrent HTTP and real browser tests, including a deliberately lost response |
-| Responsive and accessible UX | Native keyboard-operable dialogs, status messages, focus outlines and mobile workflow |
-
-The source posting was verified through its official public API on **29 November 2026**. It describes remote work in the US or Canada and requires an in-person interview; Toronto is one listed hub. [Dated source record](docs/job-source.json). This independent project is not affiliated with the employer.
 
 ## The behaviour that matters
 
@@ -54,7 +40,7 @@ For frontend development, run `npm start` and `npm run dev` in separate terminal
 
 Eight titles, authors and first-publication years were fetched from the documented **Open Library Search API**. The exact requests, returned metadata and response hashes are stored in [the source manifest](data/source-manifest.json). One erroneous publication year was corrected with a university source, while preserving the original value and [review trail](data/metadata-corrections.json). No book text or publisher cover art is copied.
 
-The prices, stock counts, editorial categories and CSS cover designs are original demonstration inputs. This is **not** real retailer stock, employer data or a sales dataset. Source metadata is refreshed deliberately with `npm run fetch:catalog`; existing runtime databases do not silently overwrite their catalog or inventory on restart. Use a fresh database to adopt reviewed catalog changes.
+The prices, stock counts, editorial categories and CSS cover designs are original demonstration inputs. This is **not** real retailer stock, private data or a sales dataset. Source metadata is refreshed deliberately with `npm run fetch:catalog`; existing runtime databases do not silently overwrite their catalog or inventory on restart. Use a fresh database to adopt reviewed catalog changes.
 
 ## Verify
 
@@ -79,13 +65,3 @@ Use `--browser chromium` with Playwright's Chromium instead. Omitting `--no-reco
 ## Scope and trade-offs
 
 The server uses `BEGIN IMMEDIATE` transactions and database constraints to keep stock changes atomic. This is a single local SQLite service, not a horizontally scaled warehouse. Anonymous cart cookies are unguessable, HttpOnly and SameSite Strict; there are no user accounts, fulfilment integrations or payment guarantees. Production commerce would need identity, payment authorization/webhooks, tax and shipping rules, multi-location inventory, and an explicit reconciliation process.
-
-## Portfolio description
-
-**E-commerce Inventory & Checkout Workflow — React, TypeScript, Node.js, SQLite**
-
-- Built an accessible storefront backed by REST APIs for expiring stock reservations and server-priced checkout.
-- Implemented cart ownership, atomic inventory updates and idempotent order creation; tested 20 simultaneous requests for the last copy without overselling.
-- Reproduced a lost checkout response and added reload-safe confirmation recovery, verified against the persisted order and inventory state.
-
-Original code is MIT licensed. Third-party bibliographic metadata is attributed separately. The recording is an automated demonstration of the working local app, not manual development footage or real sales activity.

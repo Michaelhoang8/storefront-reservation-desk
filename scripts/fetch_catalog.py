@@ -52,7 +52,7 @@ def main():
     manifest={'retrieved_at_utc':observed,'provider':'Open Library / Internet Archive','method':'Eight public Search API requests, at least 1.1 seconds apart',
               'documentation_url':'https://openlibrary.org/dev/docs/api/search','sources':sources,
               'not_observed':['retail prices','retail stock','sales','book-cover artwork'],
-              'disclosure':'No retailer data, payment activity or employer data is used.'}
+              'disclosure':'No retailer data or payment activity is used.'}
     (ROOT/'data/source-manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps({'products':len(products),'titles':[p['title'] for p in products]}))
 

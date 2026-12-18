@@ -6,7 +6,7 @@
 
 `data/source-manifest.json` records each request URL, response SHA-256, selected factual record and UTC retrieval time. `data/catalog.json` contains the normalized display records. Each product detail links back to its work record. These work-level descriptions do not establish the publication date or physical specification of a particular retail edition.
 
-No ready-made retailer CSV was used. No private retail API, storefront scraping, book text, cover image or employer dataset is included. The CSS cover artwork is original and uses the sourced bibliographic labels.
+No ready-made retailer CSV was used. No private retail API, storefront scraping, book text, cover image or private dataset is included. The CSS cover artwork is original and uses the sourced bibliographic labels.
 
 ## Reviewed source correction
 
