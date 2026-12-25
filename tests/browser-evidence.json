@@ -1,11 +1,12 @@
 {
-  "verified_at_utc": "2026-11-29T02:57:45.226991+00:00",
-  "browser": "msedge",
-  "checks_passed": 13,
+  "verified_at_utc": "2026-12-25T12:28:27.080502+00:00",
+  "browser": "chromium",
+  "checks_passed": 15,
   "checks": [
     "Eight source-backed book titles render",
     "Search matches the source author",
     "Category filter selects two configured titles",
+    "The details name four books loved by the same readers",
     "Escape closes native dialog and restores browsing",
     "Two held copies produce an authoritative CAD36 subtotal",
     "A stale second customer receives a stock conflict and refreshed unavailability",
@@ -15,7 +16,8 @@
     "Response-loss recovery created one order and deducted stock only once",
     "Confirmed order clears the held bag",
     "390px mobile layout supports product detail and reservation without horizontal page overflow",
-    "Removal releases a reservation and updates the mobile bag"
+    "Removal releases a reservation and updates the mobile bag",
+    "The reading page finds a book by keyboard, suggests five and loads nothing from outside"
   ],
   "page_errors": [],
   "expected_network_failure": "One checkout response deliberately dropped after the server committed; retry recovered the same order.",
@@ -23,31 +25,31 @@
   "screenshots": [
     {
       "file": "catalog.png",
-      "sha256": "12e26d297d3b61b9da596d3a6f6e90d35584d635deb0c1fad83e24dee95dad76"
+      "sha256": "1a47d46af91e6a0bd357079ab0aa3e6707f0fbd64439a0ac55bba5cabfb75d59"
     },
     {
       "file": "book-details.png",
-      "sha256": "0e73c6c8ea0d39c7f1ad6e08552108b5a4d4aaee5a4cdafc2538868d743ebe8b"
+      "sha256": "af907b81004528fb8c8a00553ccc725be83fc8ec4f9fbd97750e6de963505fc6"
     },
     {
       "file": "reserved-bag.png",
-      "sha256": "6ee5131c86c117d05d5b0de47fe632e0e89ef1d530084b69182c50f6bd26e26d"
+      "sha256": "2bd1b5958f864c8a7f150b56189732e4f9864d8ce87cca12e812e9078d02b02a"
     },
     {
       "file": "two-title-bag.png",
-      "sha256": "e042f2b24c4854f5b51015021bd13c6651cce0264a562c4e05757b4d1768d0a3"
+      "sha256": "c99d4a7bc8ec377d460f0ca5a58d8a5437e0e022b426066fb9511f4bcd43eaa6"
     },
     {
       "file": "confirmation-recovery.png",
-      "sha256": "0b008dc8f91f3159e891b67d17cdfdf8490fbbc7de8ea3eb0d85f86ecd85152f"
+      "sha256": "081d58e86127ff03a94502fb74b7befd0299415d98e8c00b9484248126732902"
     },
     {
       "file": "order-confirmation.png",
-      "sha256": "d7d620e08353ddbba74a46d9676ed4f32de39a6b01bcb5a9c4fa07b64d36e3d6"
+      "sha256": "66aff189e273f46f63bd1c13f0fb54afb5e0b212decc7b95d1d80cf1a48223b0"
     },
     {
       "file": "mobile-catalog.png",
-      "sha256": "5dc07e6a67f808e7f1ea5be2bb3651764e766d86110cd168e912be2901443164"
+      "sha256": "abffc8f72c443fbfd7e59e1f9340676f12669f274df632c590569b4a34435d97"
     }
   ]
 }

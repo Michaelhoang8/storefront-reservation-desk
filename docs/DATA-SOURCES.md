@@ -28,3 +28,9 @@ The project shows software behaviour, not market analysis, revenue performance o
 Run `npm run fetch:catalog` to fetch a new metadata snapshot. Review changes, then rebuild the frontend. The database seeds products only when a product ID is absent, so metadata refresh cannot silently reset sales or change an existing order. A new `DB_PATH` creates a separate reviewed catalog/inventory sandbox.
 
 The code licence does not claim ownership of Open Library's source content. Attribution and source links remain in the project.
+
+## Ratings
+
+`next/data` is worked out from [goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k) by Zygmunt Zając: 5,976,479 ratings of 10,000 books by 53,424 Goodreads readers, collected in 2017, CC BY-SA 4.0. Only four and five star ratings of the 1,500 books that got the most of them are used. The ratings themselves aren't kept here, only counts of pairs, book titles, and the book lists of 6,483 held-back readers with their numbers removed. All of it is shared under the same licence.
+
+To make the files again: `node next/prepare.mjs path/to/goodbooks-10k`.

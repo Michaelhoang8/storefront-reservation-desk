@@ -33,6 +33,7 @@ Every inventory mutation runs inside `BEGIN IMMEDIATE`; conditional updates and 
 | Endpoint | Contract |
 |---|---|
 | `GET /api/catalog` | Public metadata, demo prices and current available stock; establishes anonymous cart cookie |
+| `GET /api/also/:productId` | Four books most often loved by readers who loved this one, with the shop's ID where it sells them |
 | `GET /api/cart` | Owned active holds, server time, subtotal and `cart_version` |
 | `POST /api/cart/items` | `{productId, quantity}`; quantity is an integer 1–5 and replaces that title's held quantity |
 | `DELETE /api/cart/items/:productId` | Idempotently releases only the current cart's hold |
@@ -46,6 +47,12 @@ Structured errors include `out_of_stock`, `hold_expired`, `cart_changed` and `id
 Before sending checkout, the UI stores the exact request and an idempotency key in tab-scoped session storage. A successful response clears that pending state. An interrupted response retains it and prevents new bag edits until the customer retries. Reload does not generate a fresh key. A definitive client error clears the invalid attempt and surfaces the reason.
 
 The browser regression test processes checkout at the server, discards only its response, reloads, and retries. It verifies the original order ID, one database order, zero leftover reservations and exactly the expected stock decrement. This addresses an actual UI defect found during implementation: refreshing an emptied cart originally removed the customer's retry path.
+
+## What to read next
+
+`next/prepare.mjs` turns the ratings into three small files: how many of 42,724 readers loved both books of every pair among the 1,500 best loved, and two sets of readers held back. `next/readers.mjs` has both ways of suggesting: cosine similarity between books, and EASE (Steck, "Embarrassingly Shallow Autoencoders for Sparse Data", 2019), which is a ridge regression of every book on all the others, solved in one go by inverting the pair counts. The inverse is a hand-written Cholesky. `next/score.mjs` picks the ridge size and the changeover point on one set of held-back readers and reports on the other. `next/shelf.mjs` orders the bookcase as a travelling-salesman loop, with 2-opt and single-book moves.
+
+The page carries each book's 40 strongest links from both tables, rounded to two bytes. A test checks that costs less than a point and a half of accuracy.
 
 ## Boundaries
 

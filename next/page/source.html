@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What next?</title>
+<style>
+@font-face{font-family:Abril;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Literata;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:200 900}
+@font-face{font-family:Bebas;src:url(data:font/woff2;base64,@@TALL@@)}
+@font-face{font-family:Josefin;src:url(data:font/woff2;base64,@@THIN@@);font-weight:100 700}
+:root{--ink:#17151f;--red:#e3002c;--side:max(18px,calc(50vw - 600px));--grey:#eeecf3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:430 18px/1.5 Literata,serif;overflow-x:hidden}
+h1,h2,h3{font-family:Abril,serif;font-weight:400;line-height:1.02;margin:0}
+h1{font-size:clamp(64px,11vw,150px);letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,64px);max-width:18ch}
+h3{font-size:27px}
+p{margin:12px 0 0;max-width:64ch}
+section,header{padding:56px var(--side)}
+header{padding-top:18px;padding-bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 56px;align-items:end}
+header>div{padding-bottom:18px}
+header p{margin:0 0 14px;font-size:19px;max-width:52ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+#find{position:relative;max-width:460px}
+#find input{width:100%;border:3px solid var(--ink);background:#fff;padding:11px 14px;font-weight:600;border-radius:0}
+#found{position:absolute;z-index:5;left:0;right:0;top:100%;margin:-3px 0 0;padding:0;list-style:none;background:#fff;border:3px solid var(--ink)}
+#found:empty{display:none}
+#found button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px}
+#found button:hover,#found button:focus-visible{background:#ffe95c}
+/* the bookcase */
+#case{padding:0 var(--side)}
+#shelf{display:flex;flex-wrap:wrap;align-items:flex-end;border:14px solid var(--grey);border-top-width:18px;border-bottom:0;
+ padding:0 8px 18px;background:repeating-linear-gradient(#faf9fc 0 212px,#d3cede 212px 214px,var(--grey) 214px 232px);row-gap:20px;overflow:hidden}
+.spine{height:212px;display:flex;align-items:flex-end;flex:var(--w) 1 calc(var(--w)*1px);max-width:calc(var(--w)*1.45px);padding:0;border:0;background:none;position:relative}
+.spine i{display:flex;align-items:center;justify-content:center;font-style:normal;width:100%;height:var(--h);background:var(--c);color:var(--t);
+ writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;font-size:var(--s);line-height:1;padding:9px 0;transition:transform .25s;box-shadow:inset 3px 0 #fff3,inset -3px 0 #0002}
+.spine:hover i{transform:translateY(-7px)}
+.spine.b i{border-top:16px solid var(--t);border-bottom:16px solid var(--t);background-clip:padding-box;background-origin:border-box;background:linear-gradient(var(--c),var(--c)) padding-box,linear-gradient(var(--c),var(--c)) 0 0/100% 8px no-repeat border-box,var(--t)}
+.spine.b i{border-width:0;box-shadow:inset 0 14px var(--c),inset 0 19px var(--t),inset 0 -14px var(--c),inset 0 -19px var(--t);padding:24px 0}
+.spine.long i{white-space:normal;text-align:center;line-height:1.02}
+.spine[aria-pressed=true] i{transform:translateY(-16px)}
+.spine[aria-pressed=true]::after{content:"";position:absolute;left:50%;margin-left:-7px;width:14px;height:40px;background:var(--red);bottom:calc(var(--h) - 14px);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:rotate(180deg)}
+.spine.tip i{animation:lean .5s .1s both}
+.spine.tip::before{content:"";position:absolute;left:0;right:0;bottom:-20px;height:7px;background:var(--red)}
+@keyframes lean{40%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.spine i{transition:none}.spine.tip i{animation:none}}
+/* what you chose, what comes back */
+#answer{padding-top:34px;border-top:14px solid var(--grey);margin:0 var(--side);padding-left:0;padding-right:0;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;align-items:start}
+#pile{display:flex;flex-direction:column;gap:3px}
+#pile button{border:0;height:40px;text-align:left;background:var(--c);color:var(--t);font-size:18px;padding:0 38px 0 14px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:var(--long)}
+#pile button::after{content:"×";position:absolute;right:12px;top:4px;font:600 22px Literata}
+#next{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+#next li{display:flex;flex-direction:column}
+.cover{container-type:inline-size;background:var(--c);color:var(--t);aspect-ratio:2/3;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 7px 0 #0002,8px 8px 0 var(--grey);overflow:hidden}
+.cover b{font-weight:400;font-size:var(--s);line-height:1.02;overflow-wrap:break-word}
+.cover span{font-size:15px;line-height:1.2}
+.why{font-size:16px;line-height:1.35;margin:16px 0 10px;flex:1}
+.do{display:flex;gap:8px;flex-wrap:wrap}
+.do button,.flip button{border:3px solid var(--ink);background:#fff;padding:3px 12px 4px;font-weight:700;font-size:16px}
+.do button:first-child{background:var(--ink);color:#fff}
+.under{margin:0 var(--side);padding:26px 0 56px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;font-size:17px}
+.flip{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flip button[aria-pressed=true]{background:#ffe95c}
+.under label{display:flex;gap:9px;align-items:center}
+.under input{width:22px;height:22px;accent-color:var(--ink)}
+#proof{background:#ffe95c}
+#chart{display:block;width:100%;height:auto;margin-top:18px;overflow:visible}
+#chart text{font:600 18px Literata;fill:var(--ink)}
+#how{background:#bfeed8}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:26px}
+.pull{margin-top:40px;background:#fff;padding:26px 28px 30px}
+.pull select{font:600 18px Literata;border:3px solid var(--ink);padding:8px 10px;background:#fff;max-width:100%;color:inherit}
+.scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;margin-top:20px}
+.scale ol{margin:8px 0 0;padding:0;list-style:none}
+.scale li{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:14px;align-items:center;padding:5px 0;font-size:17px;line-height:1.25}
+.scale i{display:block;height:20px;background:#0a8f5b;min-width:3px}.scale .less i{background:var(--red)}
+#use{background:#d6dcff}
+details{margin-top:24px;max-width:74ch}
+summary{font-weight:700;cursor:pointer}
+footer{padding:24px var(--side) 30px;background:var(--ink);color:#fff;font-size:16px}
+footer p{margin:0;max-width:90ch}
+@media(max-width:1000px){#answer{grid-template-columns:minmax(0,1fr)}#pile{max-width:330px}#next{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ header{grid-template-columns:minmax(0,1fr)}
+ .spine:not(.keep){display:none}
+ #next{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.scale{grid-template-columns:minmax(0,1fr)}
+ .pull{padding:20px 16px}#chart text{font-size:24px}
+}
+</style>
+<header>
+<h1>What next?</h1>
+<div>
+<p>Pull out the books you loved. The next one is worked out from @@LEARNED@@ readers who said what they loved too.</p>
+<div id="find"><input id="search" type="search" placeholder="Find any of 1,500 books" aria-label="Find a book" autocomplete="off"><ul id="found"></ul></div>
+</div>
+</header>
+<div id="case"><div id="shelf" role="group" aria-label="Books. Press the ones you loved."></div></div>
+<div id="answer">
+<div><h3 id="count"></h3><p style="margin:0 0 12px;font-size:16px" id="hint"></p><div id="pile"></div></div>
+<ol id="next" aria-live="polite"></ol>
+</div>
+<div class="under">
+<div class="flip" id="flip"></div>
+<label><input type="checkbox" id="series" checked>Skip the rest of a series I've started</label>
+</div>
+<section id="proof">
+<h2 id="big"></h2>
+<p id="small"></p>
+<svg id="chart" viewBox="0 0 1200 470" role="img"></svg>
+</section>
+<section id="how">
+<h2>Nobody told it what the books are about</h2>
+<p>It has never seen a word of any of them, or been told that one is a romance and another is for children. The shelf above put itself in order: every book stands between the two it shares the most readers with.</p>
+<div class="two">
+<div><h3>Readers in common</h3><p>For every pair of books, count the people who loved both, and allow for how popular each one is. Then add up the pairs for the books you chose. It's quick, and it's the better of the two until it knows about ten of your books.</p></div>
+<div><h3>Weigh it all up</h3><p>Nearly everyone who loved the second Harry Potter loved the first and the third, so counting all three as three separate clues is a mistake. This way works out how much each book really adds once you know the rest. Some add less than nothing.</p></div>
+</div>
+<div class="pull"><label for="one"><h3 style="margin-bottom:12px">If all else is the same, loving this…</h3></label><select id="one"></select>
+<div class="scale"><div><b>makes these more likely</b><ol id="more"></ol></div><div class="less"><b>makes these less likely</b><ol id="less"></ol></div></div></div>
+</section>
+<section id="use">
+<h2>Where this gets used</h2>
+<p>"You might also like" on any shop, film or music site starts here: what do people who chose this also choose? The same sums help a library pick what to put on the display table, a supermarket decide what goes side by side, and a help desk guess which article you need next.</p>
+<p>The hard part is knowing whether it's any good, because a list of bestsellers always looks sensible. That's why it's marked on readers it never learned from, against the plain bestseller list.</p>
+<details><summary>Good to know</summary>
+<p>"Loved" means four or five stars. The ratings are real, from Goodreads, collected in 2017, so nothing newer is in here. The 1,500 books are the ones most people loved.</p>
+<p>The score comes from @@TEST@@ readers who each loved at least 41 of the books. One book is hidden, some of the others are shown, and it counts if the hidden one is in the first ten. That's a hard test: a suggestion they'd have loved but never rated counts as wrong. Series aren't skipped when keeping score.</p>
+<p>The settings, and when to change from one way to the other, were chosen on a different @@TUNE@@ readers.</p>
+<p>It leans towards what this crowd likes: mostly readers in English, and a lot of young adult books.</p>
+<p>The covers and spines here are made up. A thicker spine means more people loved it, and colours follow the order of the shelf.</p>
+</details>
+</section>
+<footer><p>Ratings: goodbooks-10k by Zygmunt Zając, CC BY-SA 4.0. The counts and weights packed into this page are worked out from it and shared under the same licence.</p></footer>
+<script type="module">
+const DATA = @@DATA@@;
+@@CODE@@
+</script>
+</html>
